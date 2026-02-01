@@ -1,0 +1,148 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    /* YOUR PALETTE */
+    --bg-color: #FFF5F8;       /* Very pale pinkish-white */
+    --glass-white: rgba(255, 255, 255, 0.7);
+    --primary-pink: #F48FB1;   /* Cutesy Pink */
+    --primary-purple: #CE93D8; /* Cutesy Purple */
+    --text-leader: #4A148C;    /* Dark Purple (Authoritative) */
+    --text-body: #6A1B9A;      /* Softer Purple */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    /* Soft gradient blobs in background */
+    background-image: 
+        radial-gradient(circle at 10% 10%, rgba(244, 143, 177, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(206, 147, 216, 0.2) 0%, transparent 40%);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-body);
+}
+
+/* HEADER SECTION */
+header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3 rem;
+    margin: 0;
+    color: var(--text-leader);
+    text-shadow: 2px 2px 0px rgba(206, 147, 216, 0.3);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: var(--primary-pink);
+}
+
+/* LAYOUT GRID */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* GLASSMORPHISM CARDS */
+.card {
+    background: var(--glass-white);
+    border-radius: 25px;
+    padding: 30px;
+    border: 2px solid white;
+    box-shadow: 0 10px 30px rgba(225, 190, 231, 0.4); /* Purple glow shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(244, 143, 177, 0.5); /* Pink glow on hover */
+    border-color: var(--primary-pink);
+}
+
+/* Colored top border for visual flair */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, var(--primary-pink), var(--primary-purple));
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-leader);
+    margin-top: 10px;
+    font-size: 1.5rem;
+}
+
+/* BADGES & BUTTONS */
+.badge {
+    background: #F3E5F5;
+    color: #8E24AA;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: var(--text-leader);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: var(--primary-pink);
+    color: var(--text-leader);
+}
+
+.btn-disabled {
+    background: #E0E0E0;
+    color: #9E9E9E;
+    pointer-events: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 50px;
+    margin-top: 50px;
+    color: var(--text-leader);
+    border-top: 1px dashed var(--primary-purple);
+}
+
+.social-icons span {
+    font-size: 2rem;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.social-icons span:hover {
+    transform: scale(1.2) rotate(10deg);
+}
